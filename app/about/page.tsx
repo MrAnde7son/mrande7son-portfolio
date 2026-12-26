@@ -63,9 +63,9 @@ export default function About() {
               from zero to $1M ARR, and Tenable acquired the company in 2022.
             </p>
             <p>
-              At Tenable I led product and engineering for Tenable One, from
-              pre-launch to $350M ARR, with a team of more than 70 people. I
-              finished as VP Growth at the end of 2025.
+              At Tenable I led product and engineering for Tenable One, starting
+              before its launch, with a team of more than 70 people. I finished
+              as VP Growth at the end of 2025.
             </p>
             <p>
               Those years went into helping teams decide what to fix first. These

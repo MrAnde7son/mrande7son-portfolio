@@ -14,7 +14,6 @@ export const person = {
   summary:
     'I build cybersecurity companies. I co-founded Cymptom, sold it to Tenable, and led product and engineering for Tenable One. Now I’m building again, in stealth.',
   location: 'Israel',
-  email: 'mizrahi.itamar@gmail.com',
 } as const
 
 export const social = {
@@ -30,11 +29,6 @@ export const highlights = [
     value: '2×',
     label: 'Co-founder & CEO',
     detail: 'Cymptom, now in stealth',
-  },
-  {
-    value: '$350M',
-    label: 'ARR reached by Tenable One',
-    detail: 'From pre-launch, as VP Engineering',
   },
   {
     value: '70+',

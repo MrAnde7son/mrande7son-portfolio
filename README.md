@@ -76,7 +76,7 @@ the subscribe API, project data and server rendering of the components.
 - Upgrade to Next.js 15/16 (needs the async `params` migration in
   `app/blog/[slug]/page.tsx`).
 - Add a Google Search Console verification token to `app/layout.tsx` metadata.
-- Set `RESEND_API_KEY` in the Vercel project so `/api/subscribe` can deliver
+- Set `RESEND_API_KEY` and `CONTACT_EMAIL` (the inbox that receives messages) in the Vercel project so `/api/subscribe` can deliver
   contact messages.
 
 ## License

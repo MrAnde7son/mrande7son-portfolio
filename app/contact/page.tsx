@@ -48,7 +48,7 @@ const channels = [
   {
     title: 'Anything else',
     body: 'Advisory work, introductions, or a question.',
-    action: { label: `Email ${person.email}`, href: `mailto:${person.email}` },
+    action: { label: 'Use the form', href: '#message' },
   },
 ]
 
@@ -60,7 +60,7 @@ export default function Contact() {
           Get in touch
         </h1>
         <p className="muted mt-4 text-lg leading-relaxed">
-          Message me on LinkedIn, send an email, or use the form below.
+          Message me on LinkedIn or use the form below.
         </p>
       </header>
 
@@ -88,6 +88,7 @@ export default function Contact() {
         </Section>
 
         <Section
+          id="message"
           title="Send a message"
         >
           <div className="surface max-w-xl p-5 sm:p-6">

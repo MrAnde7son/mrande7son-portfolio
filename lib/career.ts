@@ -50,9 +50,9 @@ export const roles: Role[] = [
     summary:
       'Led product and engineering for Tenable One, Tenable’s exposure management platform.',
     highlights: [
-      'Took the platform from pre-launch to $350M ARR',
       'Built and managed a global team of 70+ across engineering, product and data science',
       'Integrated Cymptom’s technology as a core component of the platform',
+      'Took the platform from pre-launch to $350M ARR',
     ],
   },
   {

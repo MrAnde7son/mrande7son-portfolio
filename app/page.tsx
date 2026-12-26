@@ -4,7 +4,11 @@ import ProjectsGrid from 'app/components/ProjectsGrid'
 import Patents from 'app/components/Patents'
 import { Container, Section } from 'app/components/container'
 import { highlights, person, social } from 'app/site'
+import { roles } from '../lib/career'
 import { posts } from '../lib/writing'
+
+/** Roles before Cymptom, listed under the three main cards. */
+const earlierRoles = roles.filter((role) => role.start < '2019')
 
 const work = [
   {
@@ -17,7 +21,7 @@ const work = [
     name: 'Tenable One',
     role: 'VP Engineering, then VP Growth',
     period: '2022 — 2025',
-    body: 'Led product and engineering for Tenable’s exposure management platform, from pre-launch to $350M ARR, with a team of 70+.',
+    body: 'Led product and engineering for Tenable’s exposure management platform, starting before its launch. Built and managed a global team of 70+.',
   },
   {
     name: 'Cymptom',
@@ -38,7 +42,7 @@ export default function Page() {
           title="Work"
           action={
             <Link href="/about" className="accent text-sm font-medium hover:underline">
-              Full experience →
+              More detail →
             </Link>
           }
         >
@@ -54,6 +58,28 @@ export default function Page() {
               </li>
             ))}
           </ul>
+
+          <ol className="mt-8 border-t border-token">
+            {earlierRoles.map((role) => (
+              <li
+                key={role.label}
+                className="grid gap-x-8 gap-y-1 border-b border-token py-5 sm:grid-cols-[11rem_minmax(0,1fr)]"
+              >
+                <time dateTime={role.start} className="subtle text-sm sm:pt-0.5">
+                  {role.period}
+                </time>
+                <div>
+                  <h3 className="font-semibold tracking-tight">
+                    {role.title}
+                    <span className="muted font-normal">, {role.company}</span>
+                  </h3>
+                  <p className="muted mt-1 text-sm leading-relaxed">
+                    {role.summary}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section
@@ -149,7 +175,7 @@ function Hero() {
         </div>
       </div>
 
-      <dl className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <dl className="mt-12 grid gap-4 sm:grid-cols-3">
         {highlights.map((item) => (
           <div key={item.label} className="surface-subtle p-4">
             <dt className="sr-only">{item.label}</dt>

@@ -20,8 +20,10 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
-    console.error('RESEND_API_KEY is not set')
+  // Kept out of the source: this repository is public.
+  const recipient = process.env.CONTACT_EMAIL
+  if (!apiKey || !recipient) {
+    console.error('RESEND_API_KEY or CONTACT_EMAIL is not set')
     return NextResponse.json(
       { error: 'Server configuration error' },
       { status: 500 }
@@ -36,7 +38,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       from: 'Portfolio <onboarding@resend.dev>',
-      to: ['mizrahi.itamar@gmail.com'],
+      to: [recipient],
       reply_to: email,
       subject: `New message from ${email}`,
       // The submitted text is delivered as plain text, never interpolated
