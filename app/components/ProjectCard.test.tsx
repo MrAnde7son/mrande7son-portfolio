@@ -10,13 +10,12 @@ test('ProjectCard renders provided content', async () => {
       title="Demo"
       description="Description"
       tags={['a', 'b']}
-      stars={100}
       href="https://example.com"
     />
   )
   assert.match(html, /Demo/)
   assert.match(html, /Description/)
-  assert.match(html, /100/)
+  assert.match(html, /href="https:\/\/example.com"/)
   assert.match(html, /a/)
   assert.match(html, /b/)
 })

@@ -8,5 +8,5 @@ test('Patents renders the patent entry with metadata', () => {
   const html = renderToStaticMarkup(<Patents />)
   assert.match(html, /System, device, and method of determining cyber attack vectors/)
   assert.match(html, /US11563770B2/)
-  assert.match(html, /Issued Apr 14, 2021/)
+  assert.match(html, /Granted Jan 24, 2023/)
 })

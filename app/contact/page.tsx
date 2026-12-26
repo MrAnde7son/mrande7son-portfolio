@@ -6,7 +6,7 @@ import { baseUrl } from 'app/sitemap'
 import { ogImageUrl } from 'app/og-url'
 
 const description =
-  'Contact Itamar Mizrahi.'
+  'Contact Itamar Mizrahi about speaking, mentoring, security research or advisory work.'
 
 const ogImage = ogImageUrl('Get in touch', person.tagline)
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const channels = [
   {
     title: 'Speaking',
-    body: 'Founding and selling a security company, leading engineering teams, exposure management.',
+    body: 'Founding and selling a security company, leading engineering teams, exposure management and patching.',
     action: { label: 'Message on LinkedIn', href: social.linkedin },
   },
   {
@@ -47,8 +47,8 @@ const channels = [
   },
   {
     title: 'Anything else',
-    body: 'Advisory and everything else.',
-    action: { label: `Email ${person.email}`, href: `mailto:${person.email}` },
+    body: 'Advisory work, introductions, or a question.',
+    action: { label: 'Use the form', href: '#message' },
   },
 ]
 
@@ -57,8 +57,11 @@ export default function Contact() {
     <Container width="page" className="pt-12 pb-20 sm:pt-16">
       <header className="max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Contact
+          Get in touch
         </h1>
+        <p className="muted mt-4 text-lg leading-relaxed">
+          Message me on LinkedIn or use the form below.
+        </p>
       </header>
 
       <div className="mt-14 space-y-14">
@@ -85,7 +88,8 @@ export default function Contact() {
         </Section>
 
         <Section
-          title="Send a note"
+          id="message"
+          title="Send a message"
         >
           <div className="surface max-w-xl p-5 sm:p-6">
             <SubscribeForm />

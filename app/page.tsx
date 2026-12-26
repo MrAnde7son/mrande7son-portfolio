@@ -1,10 +1,35 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import Timeline from 'app/components/Timeline'
 import ProjectsGrid from 'app/components/ProjectsGrid'
 import Patents from 'app/components/Patents'
 import { Container, Section } from 'app/components/container'
 import { highlights, person, social } from 'app/site'
+import { roles } from '../lib/career'
+import { posts } from '../lib/writing'
+
+/** Roles before Cymptom, listed under the three main cards. */
+const earlierRoles = roles.filter((role) => role.start < '2019')
+
+const work = [
+  {
+    name: 'Stealth',
+    role: 'Co-founder & CEO',
+    period: '2026 — Present',
+    body: 'A new cybersecurity company. More when we launch.',
+  },
+  {
+    name: 'Tenable One',
+    role: 'VP Engineering, then VP Growth',
+    period: '2022 — 2025',
+    body: 'Led product and engineering for Tenable’s exposure management platform, starting before its launch. Built and managed a global team of 70+.',
+  },
+  {
+    name: 'Cymptom',
+    role: 'Co-founder & CEO',
+    period: '2019 — 2022',
+    body: 'Attack path analysis built on graph analytics. Raised a $3M seed, reached $1M ARR through founder-led sales, and was acquired by Tenable.',
+  },
+]
 
 export default function Page() {
   return (
@@ -12,29 +37,93 @@ export default function Page() {
       <Hero />
 
       <Container width="wide" className="space-y-16 pt-4 pb-20 sm:space-y-20">
-        <div className="grid gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <Section
-            id="career"
-            title="Career"
-          >
-            <Timeline />
-          </Section>
+        <Section
+          id="work"
+          title="Work"
+          action={
+            <Link href="/about" className="accent text-sm font-medium hover:underline">
+              More detail →
+            </Link>
+          }
+        >
+          <ul className="grid gap-4 md:grid-cols-3">
+            {work.map((item) => (
+              <li key={item.name} className="surface p-5 sm:p-6">
+                <p className="subtle text-sm">{item.period}</p>
+                <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                  {item.name}
+                </h3>
+                <p className="mt-0.5 text-sm font-medium">{item.role}</p>
+                <p className="muted mt-3 text-sm leading-relaxed">{item.body}</p>
+              </li>
+            ))}
+          </ul>
 
-          <div className="space-y-16">
-            <Section
-              id="patents"
-              title="Patents"
-            >
-              <Patents />
-            </Section>
-          </div>
-        </div>
+          <ol className="mt-8 border-t border-token">
+            {earlierRoles.map((role) => (
+              <li
+                key={role.label}
+                className="grid gap-x-8 gap-y-1 border-b border-token py-5 sm:grid-cols-[11rem_minmax(0,1fr)]"
+              >
+                <time dateTime={role.start} className="subtle text-sm sm:pt-0.5">
+                  {role.period}
+                </time>
+                <div>
+                  <h3 className="font-semibold tracking-tight">
+                    {role.title}
+                    <span className="muted font-normal">, {role.company}</span>
+                  </h3>
+                  <p className="muted mt-1 text-sm leading-relaxed">
+                    {role.summary}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
         <Section
-          id="projects"
-          title="Open source"
+          id="writing"
+          title="Writing"
+          description="I post on LinkedIn about patching, security leadership and building companies."
+          action={
+            <a
+              href={social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="accent text-sm font-medium hover:underline"
+            >
+              Follow on LinkedIn →
+            </a>
+          }
         >
+          <ul className="border-t border-token">
+            {posts.map((post) => (
+              <li key={post.href} className="border-b border-token">
+                <a
+                  href={post.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-x-8 gap-y-1 py-4 sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <span className="font-medium transition-colors group-hover:text-[var(--accent)]">
+                    {post.title}
+                  </span>
+                  <time dateTime={post.date} className="subtle shrink-0 text-sm">
+                    {post.displayDate}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="projects" title="Open source">
           <ProjectsGrid />
+        </Section>
+
+        <Section id="patents" title="Patent">
+          <Patents />
         </Section>
       </Container>
     </>
@@ -46,7 +135,7 @@ function Hero() {
     <Container width="wide" as="section" className="pt-12 pb-14 sm:pt-16 sm:pb-16">
       <div className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:gap-12">
         <div className="min-w-0 flex-1">
-          <p className="accent mb-3 font-mono text-xs tracking-widest uppercase">
+          <p className="accent mb-3 text-sm font-medium">
             {person.status}
           </p>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -59,8 +148,8 @@ function Hero() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/about" className="btn btn-primary">
-              About me
+            <Link href="/contact" className="btn btn-primary">
+              Get in touch
             </Link>
             <a
               href={social.linkedin}

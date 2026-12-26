@@ -13,12 +13,12 @@ test('Timeline renders one dated entry per role', () => {
 
 test('Timeline leads with the current role and ends where the career started', () => {
   const html = renderToStaticMarkup(<Timeline />)
-  assert.match(html, /Founder — stealth/)
-  assert.match(html, /Security Researcher @ IDF/)
-  // The IDF entry is the 2011 start date the site claims 15+ years from.
-  assert.match(html, /2011 — 2015/)
+  assert.match(html, /Co-founder &amp; CEO/)
+  assert.match(html, /Israel Defense Forces/)
+  // The IDF entry is the 2011 start date the site claims 15 years from.
+  assert.match(html, /Dec 2011 — Sep 2015/)
   assert.ok(
-    html.indexOf('Founder') < html.indexOf('Security Researcher @ IDF'),
+    html.indexOf('Stealth') < html.indexOf('Israel Defense Forces'),
     'roles should render newest first'
   )
 })

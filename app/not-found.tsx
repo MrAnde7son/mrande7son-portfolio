@@ -9,7 +9,7 @@ export const metadata = {
 const suggestions = [
   { href: '/', label: 'Home', hint: 'Start from the top' },
   { href: '/about', label: 'About', hint: 'Career, education, expertise' },
-  { href: '/contact', label: 'Contact', hint: 'Email, LinkedIn, GitHub' },
+  { href: '/contact', label: 'Contact', hint: 'LinkedIn, GitHub, contact form' },
 ]
 
 export default function NotFound() {

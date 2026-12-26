@@ -22,8 +22,19 @@ test('POST fails when RESEND_API_KEY is missing', async () => {
   assert.equal(data.error, 'Server configuration error')
 })
 
-test('POST sends email when RESEND_API_KEY is set', async () => {
+test('POST fails when CONTACT_EMAIL is missing', async () => {
   process.env.RESEND_API_KEY = 'test-key'
+  try {
+    const res = await POST(buildRequest({ email: 'user@example.com' }))
+    assert.equal(res.status, 500)
+  } finally {
+    delete process.env.RESEND_API_KEY
+  }
+})
+
+test('POST sends email when the server is configured', async () => {
+  process.env.RESEND_API_KEY = 'test-key'
+  process.env.CONTACT_EMAIL = 'owner@example.com'
   const originalFetch = global.fetch
   global.fetch = async () => new Response(null, { status: 200 })
 
@@ -35,5 +46,6 @@ test('POST sends email when RESEND_API_KEY is set', async () => {
   } finally {
     global.fetch = originalFetch
     delete process.env.RESEND_API_KEY
+    delete process.env.CONTACT_EMAIL
   }
 })

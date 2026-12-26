@@ -10,7 +10,7 @@ const patents: Patent[] = [
     title:
       'System, device, and method of determining cyber attack vectors and mitigating cyber attacks',
     number: 'US11563770B2',
-    issuedOn: 'Apr 14, 2021',
+    issuedOn: 'Jan 24, 2023',
     url: 'https://patents.google.com/patent/US11563770B2/en',
   },
 ]
@@ -33,7 +33,7 @@ export default function Patents() {
               <p className="subtle mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <span className="font-mono">{patent.number}</span>
                 <span aria-hidden="true">·</span>
-                <span>{`Issued ${patent.issuedOn}`}</span>
+                <span>{`Granted ${patent.issuedOn}`}</span>
               </p>
             </article>
           </a>
