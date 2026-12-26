@@ -4,23 +4,14 @@ interface ProjectCardProps {
   title: string
   description: string
   tags: string[]
-  stars?: number
   href?: string
   className?: string
-}
-
-/** 14600 -> "14.6k", 1000 -> "1k", 950 -> "950" */
-function formatStars(stars: number) {
-  if (stars < 1000) return String(stars)
-  const thousands = stars / 1000
-  return `${thousands % 1 === 0 ? thousands : thousands.toFixed(1)}k`
 }
 
 export default function ProjectCard({
   title,
   description,
   tags,
-  stars,
   href,
   className = '',
 }: ProjectCardProps) {
@@ -30,15 +21,6 @@ export default function ProjectCard({
         <h3 className="min-w-0 flex-1 text-base leading-snug font-semibold tracking-tight transition-colors group-hover:text-[var(--accent)]">
           {title}
         </h3>
-        {stars !== undefined && (
-          <span
-            className="subtle inline-flex shrink-0 items-center gap-1 text-xs"
-            title={`${stars.toLocaleString('en-US')} GitHub stars`}
-          >
-            <StarIcon className="h-3.5 w-3.5" />
-            {formatStars(stars)}
-          </span>
-        )}
         {href && (
           <ExternalIcon className="subtle mt-0.5 h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-[var(--accent)]" />
         )}
@@ -69,14 +51,6 @@ export default function ProjectCard({
     </Link>
   ) : (
     <div className={className}>{card}</div>
-  )
-}
-
-function StarIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.4l-5.81 3-1.11-6.47L.38 9.35l6.5-.95L12 2.5z" />
-    </svg>
   )
 }
 

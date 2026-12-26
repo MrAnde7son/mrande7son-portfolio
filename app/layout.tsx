@@ -13,7 +13,7 @@ import { ogImageUrl } from './og-url'
 
 const title = 'Itamar Mizrahi – Cybersecurity Founder'
 const description =
-  'Itamar Mizrahi: co-founder of Cymptom (acquired by Tenable), former VP Engineering for Tenable One, now founder of a company in stealth.'
+  'Itamar Mizrahi is a cybersecurity founder. Co-founder and CEO of Cymptom (acquired by Tenable), former VP Engineering for Tenable One, now building a new company in stealth.'
 
 const homeOgImage = ogImageUrl(person.name, person.tagline)
 
@@ -108,7 +108,7 @@ const personSchema = {
     {
       '@type': 'Organization',
       name: 'Cymptom',
-      description: 'Exposure validation platform (acquired by Tenable)',
+      description: 'Attack path analysis platform (acquired by Tenable)',
     },
     {
       '@type': 'CollegeOrUniversity',

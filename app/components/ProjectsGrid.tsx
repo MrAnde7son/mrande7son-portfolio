@@ -18,7 +18,7 @@ export default function ProjectsGrid({
   return (
     <div
       id={id}
-      className={`grid gap-4 sm:grid-cols-2 ${className}`}
+      className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     >
       {shown.map((project) => (
         <ProjectCard
@@ -26,7 +26,6 @@ export default function ProjectsGrid({
           title={project.title}
           description={project.description}
           tags={project.tags}
-          stars={project.stars}
           href={project.href}
         />
       ))}
